@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form with Odin</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header"></header>
+
+  <!-- New layout wrapper: two columns -->
+  <main class="layout">
+    <!-- LEFT: hero column with background image and the Odin block inside -->
+    <section class="hero">
+      <div class="odin">
+        <img class="odin-logo" src="./images/odin-logo.png" alt="Odin logo" />
+         <span class="odin-text">ODIN</span>
+    </div>
+      <p class="halie">Photo by <a href="https://unsplash.com/@haliewestphoto?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Halie West</a> on <a href="https://unsplash.com/photos/green-leaf-plant-in-close-up-photography-25xggax4bSA?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a></p>
+    </section>
+
+    <!-- RIGHT: your existing form content -->
+    <div class="container">
+      <div class="div-color">
+        <p class="up-margin">
+          This is not a real online service! You know you need something like this in your life to help you realize your dreams.
+        </p>
+        <p class="no-margin">Sign up now to get started.</p>
+        <p>You know you want to.</p>
+      </div>
+
+      <p class="let">Let's do this!</p>
+
+      <div class="big-div">
+        <div class="left">
+          <p>
+            <label for="first-name">FIRST NAME:<span aria-label="required">*</span></label>
+            <input type="text" id="first-name" name="first-name" required value="Dum" />
+          </p>
+          <p class="email">
+            <label for="email">EMAIL:<span aria-label="required">*</span></label>
+            <input type="email" id="email" name="email" />
+          </p>
+          <p>
+            <label for="password">PASSWORD:<span aria-label="required">*</span></label>
+            <input type="password" id="password" name="password" required />
+          </p>
+        </div>
+        <div class="right">
+          <p>
+            <label for="last-name">LAST NAME:<span aria-label="required">*</span></label>
+            <input type="text" id="last-name" name="last-name" value="Barinua" />
+          </p>
+          <p>
+            <label for="tel">PHONE NUMBER:<span aria-label="required">*</span></label>
+            <input type="tel" id="tel" name="tel" required minlength="11" maxlength="14" />
+          </p>
+          <p>
+            <label for="confirm-password">CONFIRM PASSWORD:<span aria-label="required">*</span></label>
+            <input type="password" id="confirm-password" name="confirm-password" required />
+          </p>
+        </div>
+      </div>
+
+      <div class="div-color">
+        <p><button>Create Account</button></p>
+        <p>Already have an account? Log in</p>
+       
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+</body>
+</html>

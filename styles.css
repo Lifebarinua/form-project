@@ -1,0 +1,127 @@
+/* Base reset */
+html, body { height: 100%; margin: 0; }
+
+/* Two-column layout */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 45%) 1fr; /* left column stays left; right column takes remaining */
+  min-height: 100vh;
+}
+
+/* LEFT column: hero with background image */
+.hero {
+  position: relative;
+  background-image: url('./images/halie-west-25xggax4bSA-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* RIGHT column: your form container */
+.container {
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: white; /* your original look */
+  width: 100%;
+}
+
+/* Header & footer pinned, but not covering content */
+.header {
+  position: sticky; /* stays at top of the page within its flow */
+  top: 0;
+  height: 70px;
+  background: black;
+  z-index: 5;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  height: 70px;
+  background: black;
+  z-index: 5;
+}
+
+/* Typography & spacing */
+p { margin: 30px; }
+.up-margin { margin-top: 70px; margin-bottom: 0; }
+.no-margin { margin-top: 0; margin-left: 30px; }
+.let { margin-top: -10px; margin-bottom: 30px; }
+
+/* Form layout */
+.big-div { display: flex; gap: 50px; flex-wrap: nowrap; }
+.left, .right { width: 50%; white-space: nowrap; }
+p > label { line-height: 0.5; display: block; }
+button {
+  height: 30px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  background-color: rgb(39, 94, 39);
+}
+.div-color {
+  background-color: hsla(0, 6%, 97%, 0.938);
+  padding: 1px 0;
+  margin: 0 0 20px 0;
+  height: 190px;
+  width: 100%;
+}
+
+/* Odin font */
+@font-face {
+  font-family: 'Norse Bold';
+  src: url('./fonts/Norse-Bold.otf') format('opentype');
+}
+
+/* The Odin block is INSIDE the hero, so it cannot overlap the form */
+.odin {
+  position: absolute; /* positioned relative to .hero */
+  left: 0;
+  right: 500px;
+  top: 150px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+
+  font-family: 'Norse Bold', serif;
+  font-size: clamp(24px, 3vw, 40px); /* scales with viewport, but capped */
+  font-weight: 700;
+  color: white;
+  opacity: 0.9;
+
+  background-color: rgba(0,0,0,0.6);
+  padding: 12px 16px;
+  border-radius: 6px;
+   /* Ensures it stops right before the form */
+  width: calc(99% - 30px);
+  max-width: min(150%, 900px); /* never spills past hero edge */
+}
+
+.odin-logo {
+  width: 50px;
+  height: 80px;
+}
+
+.odin-text {
+  font-family: 'Norse Bold', serif;
+  font-size: 48px;
+  color: white;
+}
+
+/* Photo credit inside hero bottom-left */
+.halie {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  margin: 0;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Responsive: on very small screens, give the form more room by narrowing hero */
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 38% 1fr;
+  }
+  .odin { top: 100px; font-size: clamp(20px, 4vw, 28px); }
+}
